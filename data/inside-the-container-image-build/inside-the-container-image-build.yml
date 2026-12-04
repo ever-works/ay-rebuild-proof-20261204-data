@@ -1,0 +1,18 @@
+name: Inside the Container Image Build
+description: Describes what happens inside the build step as the new content is
+  packaged into an image.
+source_url: /blog/inside-the-container-image-build
+category: container-rebuilds
+tags:
+  - docker
+  - layers
+  - build
+  - image
+order: 1
+markdown: When a content change lands in the repository, the CI pipeline kicks
+  off a container image build that packages the new assets together with the
+  runtime environment. This post walks through the steps that happen inside that
+  build, from preparing the build context to producing a lean, deployable image
+  ready for the next rollout. Understanding each phase helps diagnose slow
+  builds, unexpected layer changes, and image size growth.
+updated_at: 2026-12-04 13:49

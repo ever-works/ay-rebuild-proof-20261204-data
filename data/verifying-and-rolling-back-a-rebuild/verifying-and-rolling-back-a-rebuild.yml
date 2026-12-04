@@ -1,0 +1,19 @@
+name: Verifying and Rolling Back a Rebuild
+description: Outlines health checks and rollback steps if the rebuilt image does
+  not serve correctly.
+source_url: /blog/verifying-and-rolling-back-a-rebuild
+category: container-rebuilds
+tags:
+  - health
+  - rollback
+  - verify
+  - safety
+order: 4
+markdown: When a container image rebuild completes and the new version rolls
+  out, the work is not finished until the service proves it can handle real
+  traffic without regressions. A disciplined verification phase catches
+  configuration drift, missing assets, or runtime errors before they affect
+  users. Equally important is a clear rollback path that can be executed in
+  minutes, not hours, so that a faulty deployment does not become an extended
+  outage.
+updated_at: 2026-12-04 13:49

@@ -1,0 +1,17 @@
+name: Redeploying the New Image
+description: Covers how the built image is pushed and the running site is
+  switched to the new version.
+source_url: /blog/redeploying-the-new-image
+category: container-rebuilds
+tags:
+  - deploy
+  - rollout
+  - registry
+  - runtime
+order: 2
+markdown: When a container image finishes building, the work of getting it into
+  production begins. The pipeline must push the artifact to a registry, signal
+  the orchestration layer, and verify that traffic shifts cleanly to the new
+  version. This post walks through the stages that move a fresh image from the
+  build host to the live endpoint without downtime.
+updated_at: 2026-12-04 13:49

@@ -1,0 +1,47 @@
+name: How Content Changes Trigger a Rebuild
+description: Explains the events that start the container image rebuild process
+  when site content is updated.
+source_url: /blog/how-content-changes-trigger-a-rebuild
+category: container-rebuilds
+tags:
+  - triggers
+  - webhooks
+  - content
+  - pipeline
+order: 0
+markdown: "When a content editor updates a page in the CMS, the change does not
+  stay isolated in the database. The system emits an event that travels through
+  a webhook to the continuous integration service, which then starts a new build
+  of the container image that serves the site. This post walks through each step
+  of that chain, from the moment the editor clicks publish to the point where
+  the updated image is rolled out to the runtime environment.&#10;&#10;## Event
+  emission and webhook delivery&#10;&#10;The CMS is configured to fire a generic
+  'content.updated' event whenever a publish action succeeds. The event payload
+  contains the identifier of the changed item, a timestamp, and a minimal diff
+  summary. A webhook endpoint registered in the CI platform receives this
+  payload over HTTPS. The endpoint validates a shared secret, parses the JSON,
+  and translates the information into a pipeline trigger request. Because the
+  webhook is stateless, retries are handled automatically by the CMS if the CI
+  service returns a non-2xx response.&#10;&#10;## Pipeline
+  orchestration&#10;&#10;Once the CI service accepts the trigger, it creates a
+  new pipeline run bound to the repository that holds the Dockerfile and the
+  static site generator configuration. The pipeline first checks out the latest
+  source code, then runs a content-fetch step that pulls the updated markdown or
+  JSON files from the CMS API using the identifiers supplied in the webhook
+  payload. After the content is in place, the build step executes the static
+  site generator, producing a fresh set of HTML, CSS, and JavaScript assets. The
+  next stage builds a new container image, tagging it with a short commit hash
+  and the pipeline run number for traceability.&#10;&#10;## Image promotion and
+  rollout&#10;&#10;The newly built image is pushed to the container registry,
+  where an image-scan job runs security and vulnerability checks. If the scan
+  passes, a promotion step updates the deployment manifest in the Kubernetes
+  cluster, replacing the image reference in the relevant Deployment object. The
+  cluster's rolling update strategy then terminates old pods gradually while
+  starting new ones, ensuring zero-downtime delivery of the updated content.
+  Health checks confirm that each new pod serves the latest assets before the
+  old pods are removed.&#10;&#10;In summary, a simple content edit sets off a
+  well-defined sequence: event emission, webhook delivery, pipeline execution,
+  image creation, and controlled rollout. Each stage is automated, auditable,
+  and designed to keep the live site in sync with the editorial workflow without
+  manual intervention."
+updated_at: 2026-12-04 13:49

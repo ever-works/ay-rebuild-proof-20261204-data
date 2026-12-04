@@ -1,0 +1,1 @@
+When a container image finishes building, the work of getting it into production begins. The pipeline must push the artifact to a registry, signal the orchestration layer, and verify that traffic shifts cleanly to the new version. This post walks through the stages that move a fresh image from the build host to the live endpoint without downtime.
