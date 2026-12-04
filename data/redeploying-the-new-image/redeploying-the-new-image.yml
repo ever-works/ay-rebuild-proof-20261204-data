@@ -14,4 +14,5 @@ markdown: When a container image finishes building, the work of getting it into
   the orchestration layer, and verify that traffic shifts cleanly to the new
   version. This post walks through the stages that move a fresh image from the
   build host to the live endpoint without downtime.
+  Live rebuild check AYPROOF-20261204-DATA1 added this sentence to the data repository, so the managed site rebuilt and redeployed itself with no other step.
 updated_at: 2026-12-04 13:49
