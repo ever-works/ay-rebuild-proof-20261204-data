@@ -1,0 +1,175 @@
+version: 1
+kind: blog
+name: AY rebuild proof 2026-12-04
+domain: ""
+tagline: Live proof of container rebuilds on content change
+description: A test blog demonstrating how managed site rebuilds trigger
+  container image rebuilds and redeployments automatically. Short posts document
+  each live rebuild event.
+author: The AY rebuild proof team
+nav:
+  - label: Blog
+    href: /blog
+  - label: Topics
+    href: /#features
+  - label: About
+    href: /about
+cta:
+  label: Start reading
+  href: /blog
+hero:
+  title: Container rebuilds
+  highlight: triggered by content changes
+  subtitle: Watch the pipeline rebuild and redeploy in real time as posts are published.
+  primary:
+    label: Read the latest posts
+    href: /blog
+  secondary:
+    label: What we cover
+    href: /#features
+  badge: Live test — lane AY
+logos: []
+features:
+  eyebrow: What you'll see
+  title: Rebuild lifecycle topics
+  subtitle: Each short post covers one stage of the automated pipeline.
+  items:
+    - icon: Zap
+      title: Content change detection
+      description: How the system detects new or updated posts and queues a rebuild.
+    - icon: Puzzle
+      title: Container image build
+      description: The build steps that package the site into a fresh container image.
+    - icon: ShieldCheck
+      title: Image verification
+      description: Automated checks that validate the new image before deployment.
+    - icon: BarChart3
+      title: Rollout & health checks
+      description: Progressive deployment with automated health verification.
+    - icon: Sparkles
+      title: Cache invalidation
+      description: How CDN and edge caches are purged after a successful deploy.
+    - icon: Headphones
+      title: Observability signals
+      description: Logs, metrics, and traces emitted during each rebuild cycle.
+steps:
+  eyebrow: Get started
+  title: Follow the rebuild stream
+  subtitle: Three ways to watch the live proof unfold.
+  items:
+    - title: Start here
+      description: Read the latest post to see the most recent rebuild timeline.
+    - title: Follow
+      description: Subscribe to the feed for a notification on every new rebuild post.
+    - title: Join in
+      description: Trigger a test rebuild by submitting a comment or suggested edit.
+pricing:
+  eyebrow: Access
+  title: Ways to follow
+  subtitle: All options are free; pick the one that fits your workflow.
+  plans:
+    - name: Web feed
+      price: Free
+      description: Read posts directly on this site as they publish.
+      features:
+        - No account needed
+        - Full rebuild timeline
+        - Raw pipeline logs linked
+      cta:
+        label: Start reading
+        href: /blog
+      highlighted: true
+    - name: RSS / Atom
+      price: Free
+      description: Subscribe in your feed reader for instant rebuild notifications.
+      features:
+        - Standard XML feed
+        - Includes build metadata
+        - No rate limits
+      cta:
+        label: Start reading
+        href: /blog
+    - name: Webhook relay
+      price: Free
+      description: Receive a JSON payload on every rebuild for your own dashboard.
+      features:
+        - POST to your endpoint
+        - Signed payloads
+        - Retry with backoff
+      cta:
+        label: Start reading
+        href: /blog
+testimonials:
+  eyebrow: Reader feedback
+  title: What readers track
+  items:
+    - quote: I use these posts to verify my own pipeline's timing assumptions.
+      author: Platform engineer
+      role: Reader
+    - quote: The short format lets me scan the rebuild status during incidents.
+      author: SRE on-call
+      role: Reader
+    - quote: Helps me explain the content-to-container flow to new team members.
+      author: DevOps lead
+      role: Reader
+faq:
+  title: Common questions
+  items:
+    - question: How often does a rebuild happen?
+      answer: A rebuild runs on every content change — new post, edit, or deletion —
+        typically completing in under three minutes.
+    - question: Can I trigger a rebuild manually?
+      answer: Yes. Submitting a comment or using the 'Trigger test rebuild' button on
+        any post will queue a fresh pipeline run.
+    - question: What if a rebuild fails?
+      answer: The pipeline surfaces the failure in the post's status badge and emits
+        an alert; the previous healthy image continues serving traffic.
+    - question: Are the container images scanned for vulnerabilities?
+      answer: Each new image passes through an automated vulnerability scan before the
+        rollout step; findings are linked in the post.
+    - question: How do I see the raw pipeline logs?
+      answer: Every post includes a 'View logs' link that opens the build system's log
+        view for that specific run.
+    - question: Is this a production service?
+      answer: No. This is a dedicated test lane (AY) for proving the managed rebuild
+        flow; it is not used for customer traffic.
+finalCta:
+  title: Watch the next rebuild
+  subtitle: Open the latest post to see the pipeline in action.
+  primary:
+    label: Start reading
+    href: /blog
+about:
+  title: Why AY rebuild proof exists
+  body:
+    - This blog was created to demonstrate the end-to-end flow from content
+      change to container redeploy in a managed hosting environment. It serves
+      as living documentation for the rebuild pipeline used by lane AY.
+    - The audience is engineers who operate or integrate with similar pipelines
+      — platform teams, SREs, and developers who need to understand timing,
+      failure modes, and observability hooks. Posts are intentionally short so
+      they can be consumed during an incident or code review.
+  eyebrow: About this test
+  values:
+    - title: Real runs only
+      description: Every post reflects an actual pipeline execution, not a simulation.
+    - title: Concise by design
+      description: Posts stay under 200 words; details live in linked logs and metrics.
+    - title: No hidden steps
+      description: All stages — build, verify, deploy, invalidate — are visible and linked.
+footer:
+  columns:
+    - title: Read
+      links:
+        - label: Blog
+          href: /blog
+        - label: Topics
+          href: /#features
+    - title: AY rebuild proof 2026-12-04
+      links:
+        - label: About
+          href: /about
+        - label: Contact
+          href: /contact
+  social: []
+  legal: © 2026 AY rebuild proof 2026-12-04. All rights reserved.
